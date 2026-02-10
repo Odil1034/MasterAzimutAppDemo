@@ -1,14 +1,11 @@
-package uz.pdp.masterazimutappdemo.models;
+package uz.pdp.masterazimutappdemo.entity;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.EntityListeners;
 import jakarta.persistence.MappedSuperclass;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 import lombok.experimental.SuperBuilder;
 import org.springframework.data.annotation.CreatedBy;
-import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedBy;
 import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
@@ -20,24 +17,24 @@ import java.time.LocalDateTime;
  * @since 07/02/2026 23:30
  */
 
-@MappedSuperclass
-@SuperBuilder
 @Getter
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
+@SuperBuilder
 @EntityListeners(AuditingEntityListener.class)
-public abstract class Auditable implements BaseDomain {
+public abstract class Auditable extends BaseEntity {
 
+    @Builder.Default
+    @Column(name = "created_by", nullable = false, updatable = false)
     @CreatedBy
-    private Long createdBy;
+    private Long createdBy = -1L;
 
-    @CreatedDate
-    private LocalDateTime createdAt;
-
+    @Column(name = "updated_at")
     @LastModifiedDate
     private LocalDateTime updatedAt;
 
+    @Column(name = "updated_by")
     @LastModifiedBy
     private Long updatedBy;
 

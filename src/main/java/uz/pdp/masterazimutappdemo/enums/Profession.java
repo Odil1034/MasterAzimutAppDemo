@@ -3,15 +3,9 @@ package uz.pdp.masterazimutappdemo.enums;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 
-/**
- * @author Baxriddinov Odiljon
- * @since 07/02/2026 22:39
- */
-
 @Getter
 @AllArgsConstructor
-public enum UserRoles {
-
+public enum Profession {
     BOSS("Boshliq"),
     MANAGER("Ish boshqaruvchi"),
     WELDER("Payvandchi"),
@@ -21,10 +15,8 @@ public enum UserRoles {
     GUARD("Qorovul"),
     FABRICATOR("Zagatovkachi"),
     CARPENTER("Yog‘och ustasi"),
-    USER("Oddiy foydalanuvchi"),
-//    CUSTOMER("Xaridor"),
-    SUPER_ADMIN("Super admin");
+    ADMIN("Admin admin");
 
-    private final String uzbekLabel;
+    private final String UzbLabel;
 
 }

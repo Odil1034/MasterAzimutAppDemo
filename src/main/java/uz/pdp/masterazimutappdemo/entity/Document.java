@@ -1,11 +1,10 @@
-package uz.pdp.masterazimutappdemo.models;
+package uz.pdp.masterazimutappdemo.entity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
+import uz.pdp.masterazimutappdemo.entity.coreEntities.User;
+import uz.pdp.masterazimutappdemo.entity.productAndProduction.ProductModel;
 
 /**
  * @author Baxriddinov Odiljon
@@ -15,6 +14,8 @@ import lombok.experimental.SuperBuilder;
 @Entity
 @Getter
 @Setter
+@NoArgsConstructor
+@AllArgsConstructor
 @Table(name = "documents")
 @SuperBuilder(toBuilder = true)
 public class Document extends BaseEntity {
@@ -29,9 +30,13 @@ public class Document extends BaseEntity {
 
     private Double size;
 
-    @Column(name = "generatedName")
+    @Column(name = "generated_name")
     private String generatedName;
 
     @ManyToOne
-    private Product product;
+    private ProductModel productModel;
+
+    @ManyToOne
+    private User user;
+
 }

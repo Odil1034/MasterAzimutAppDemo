@@ -1,4 +1,4 @@
-package uz.pdp.masterazimutappdemo.models;
+package uz.pdp.masterazimutappdemo.entity;
 
 /**
  * @author Baxriddinov Odiljon
